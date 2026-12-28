@@ -4,8 +4,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Sence kız mı, erkek mi? Tahminini söyle, sonuçları gör.">
 <meta name="theme-color" content="#150b12">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Figtree:wght@400;500;600&display=swap">
 <style>
+@font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/BodoniModa-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Bodoni Moda'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/BodoniModa-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/Figtree-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Figtree'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/Figtree-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root{color-scheme:dark;--bg:#150b12;--ink:#f7ebe8;--dim:#c9b1b6;--k:#ffa9bd;--e:#9fd0f5;--line:#ffffff2e}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -22,11 +25,12 @@ input{height:48px;border-radius:24px;border:1px solid var(--line);background:#15
 input::placeholder{color:#a78f96}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .pick button{height:76px;border-radius:38px;border:1px solid var(--c);background:#150b12b0;color:var(--c);font:400 29px/1 "Bodoni Moda",Didot,serif;cursor:pointer;transition:background .35s,color .35s,transform .2s}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:8px}
+.row[hidden]{display:none}
+.row button{min-height:44px;padding:0 8px;background:none;border:0;color:var(--ink);font:500 16px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffffff66;cursor:pointer}
 .k{--c:var(--k)}.b{--c:var(--e)}
 .pick button:active{transform:scale(.97)}
-.pick button[aria-pressed=true]{background:var(--c);color:#21101b}
-@media(hover:hover){.pick button:hover:enabled{background:var(--c);color:#21101b}}
-.pick button:disabled{opacity:.5;cursor:default}
+@media(hover:hover){.pick button:hover{background:var(--c);color:#21101b}}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 #msg{min-height:24px;margin:14px 0 0;color:var(--dim)}
 #res{width:100%;margin-top:20px}
@@ -47,10 +51,11 @@ input::placeholder{color:#a78f96}
 <p id="lead">Küre cevabı biliyor ama söylemiyor. Sen ne hissediyorsun?</p>
 <div id="orb" role="img" aria-label="İçinde pembe ve mavi duman dönen kristal küre"></div>
 <form id="f">
-<label for="ad">Adın (istersen)<input id="ad" maxlength="40" autocomplete="given-name" placeholder="Tahminler arasında görünür"></label>
-<div class="pick"><button type="button" class="k" id="kiz" aria-pressed="false" disabled>Kız</button><button type="button" class="b" id="erkek" aria-pressed="false" disabled>Erkek</button></div>
+<label for="ad">Adın (istersen)<input id="ad" maxlength="40" autocomplete="off" placeholder="Tahminler arasında görünür"></label>
+<div class="pick"><button type="button" class="k" id="kiz">Kız</button><button type="button" class="b" id="erkek">Erkek</button></div>
 </form>
-<p id="msg" role="status">Küre uyanıyor…</p>
+<p id="msg" role="status">İlk tahmin senden gelsin.</p>
+<div class="row" id="row" hidden><button type="button" id="goster" aria-expanded="false" aria-controls="res">Sonuçları göster</button><button type="button" id="geri">Son oyu geri al</button><button type="button" id="sil">Hepsini sil</button></div>
 <section id="res" aria-label="Sonuçlar" hidden>
 <div class="nums"><span class="k" id="pk"></span><span class="b" id="pe"></span></div>
 <div class="bar"><div id="fill"></div></div>
@@ -98,12 +103,11 @@ void main(){
  gl_FragColor=vec4(col,1.);
 }
 </script>
-<script src="config.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),B={kiz:$('kiz'),erkek:$('erkek')},AD={kiz:'kız',erkek:'erkek'};
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let mine=null,hover=null,ratio=null,flash=0,tint=0,px=0,py=0,paint=()=>{};
+let open=false,hover=null,ratio=null,flash=0,tint=0,px=0,py=0,paint=()=>{};
 const goal=()=>hover?(hover==='kiz'?-.8:.8):ratio!==null?(1-2*ratio)*.7:0;
 
 // Küre
@@ -138,62 +142,45 @@ try{gl?boot():flat()}catch(e){console.error(e);flat()}
 cv.addEventListener('webglcontextlost',flat);
 addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=1-e.clientY/innerHeight*2},{passive:true});
 
-// Oylar
+// Oylar: bu tarayıcıda "oylar" adıyla JSON olarak durur
 const say=t=>$('msg').textContent=t;
-try{$('ad').value=localStorage.getItem('ad')||''}catch{}
-$('ad').addEventListener('input',e=>{try{localStorage.setItem('ad',e.target.value)}catch{}});
-$('f').addEventListener('submit',e=>e.preventDefault());
-let votes=[],id=null,busy=false,ready=false;
-const enable=()=>{for(const b of Object.values(B))b.disabled=!ready||busy};
+const read=()=>{try{const a=JSON.parse(localStorage.getItem('oylar'));return Array.isArray(a)?a.filter(v=>v&&v.pick in B).map(v=>({pick:v.pick,name:String(v.name||'').slice(0,40)})):[]}catch{return []}};
+let votes=read(),sure=0;
+const save=v=>{try{localStorage.setItem('oylar',JSON.stringify(v))}catch(e){console.error(e);say('Oy kaydedilemedi. Tarayıcın bu sayfanın veri saklamasına izin vermiyor.');return false}votes=v;return true};
+const calm=()=>{clearTimeout(sure);sure=0;$('sil').textContent='Hepsini sil'};
 const show=()=>{
-  mine=votes.find(v=>v.id===id)||null;
-  for(const k in B)B[k].setAttribute('aria-pressed',mine?.pick===k);
-  const K=votes.filter(v=>v.pick==='kiz'),E=votes.filter(v=>v.pick==='erkek'),n=K.length+E.length;
-  $('res').hidden=!mine;
-  if(mine){
-    ratio=K.length/n;const p=Math.round(ratio*100);
+  const K=votes.filter(v=>v.pick==='kiz'),E=votes.filter(v=>v.pick==='erkek'),n=votes.length;
+  if(!n)open=false;
+  $('row').hidden=!n;$('res').hidden=!open;
+  $('goster').textContent=open?'Sonuçları gizle':'Sonuçları göster';$('goster').setAttribute('aria-expanded',open);
+  ratio=open?K.length/n:null;
+  if(open){
+    const p=Math.round(ratio*100);
     $('pk').textContent='%'+p;$('pe').textContent='%'+(100-p);$('fill').style.width=ratio*100+'%';
     $('hk').textContent='Kız: '+K.length+' oy';$('he').textContent='Erkek: '+E.length+' oy';
     const names=l=>{const a=l.map(v=>v.name).filter(Boolean),x=l.length-a.length;return a.join(', ')+(x?(a.length?' ve ':'')+x+' isimsiz':'')};
-    $('nk').textContent=names(K);$('ne').textContent=names(E);
-    say('Tahminin: '+AD[mine.pick]+'. Fikrin değişirse yeniden seçebilirsin.');
-  }else{ratio=null;say(n?n+' kişi tahmin etti. Sonuçlar oy verince görünür.':'İlk tahmin senden gelsin.')}
+    $('nk').textContent=names(K);$('ne').textContent=names(E)}
   paint()};
-const vote=async k=>{
-  if(!ready||busy)return;
-  busy=true;round++;enable();say('Küre dinliyor…');
-  try{
-    await call({pick:k,name:$('ad').value.trim().slice(0,40)});
-    flash=1;hover=null;votes=votes.filter(v=>v.id!==id).concat({id,pick:k,name:$('ad').value.trim().slice(0,40)});show();
-    if(!still)$('res').scrollIntoView({behavior:'smooth',block:'nearest'});
-  }catch(e){console.error(e);say('Oyun kaydedilemedi. Bağlantını kontrol edip yeniden dene.')}
-  busy=false;enable()};
+const count=()=>say(votes.length?votes.length+' kişi tahmin etti. Sıradaki kişi seçebilir.':'İlk tahmin senden gelsin.');
+$('f').addEventListener('submit',e=>e.preventDefault());
+let lock=0;
 for(const k in B){
-  B[k].addEventListener('click',()=>vote(k));
-  B[k].addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!B[k].disabled){hover=k;paint()}});
+  B[k].addEventListener('click',()=>{
+    // Çift dokunuş iki oy sayılmasın
+    if(Date.now()-lock<900)return;lock=Date.now();
+    const name=$('ad').value.trim().slice(0,40);
+    if(!save(read().concat({pick:k,name})))return;
+    $('ad').value='';flash=1;hover=null;calm();show();
+    say((name?name+', tahminin ':'Tahminin ')+AD[k]+'. Küre duydu. Sıradaki kişi seçebilir.')});
+  B[k].addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=k;paint()}});
   B[k].addEventListener('pointerleave',()=>{hover=null;paint()});
 }
-// Bu tarayıcının oy anahtarı
-try{id=localStorage.getItem('oy-anahtari')}catch{}
-if(!id){id=crypto.randomUUID();try{localStorage.setItem('oy-anahtari',id)}catch{}}
-const cfg=window.OYLAMA||{};
-// text/plain: Apps Script tarayıcının ön kontrol isteğini yanıtlamıyor
-const call=async body=>{
-  const r=await fetch(cfg.adres,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:id,...body}),signal:AbortSignal.timeout(20000)});
-  if(!r.ok)throw Error('sunucu '+r.status);
-  const j=await r.json();if(!Array.isArray(j.oylar))throw Error('sunucu: '+j.hata);
-  return j.oylar};
-let round=0;
-const load=async()=>{
-  if(busy)return;
-  const my=++round;
-  try{
-    const rows=await call({});
-    if(busy||my!==round)return;
-    votes=rows.filter(v=>v.pick in B).map(v=>({id:v.benim?id:null,pick:v.pick,name:String(v.name||'').slice(0,40)}));
-    ready=true;enable();show();
-  }catch(e){console.error(e);if(!ready)say('Oylar yüklenemedi. Yeniden deneniyor…')}};
-if(cfg.adres){load();setInterval(()=>{if(!document.hidden)load()},15000)}
-else say('Oylama henüz açılmadı. Çok yakında burada.');
+$('goster').addEventListener('click',()=>{open=!open;if(open)flash=.7;show();if(open)$('res').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})});
+$('geri').addEventListener('click',()=>{if(save(read().slice(0,-1))){calm();show();count()}});
+$('sil').addEventListener('click',()=>{
+  if(!sure){$('sil').textContent='Emin misin? Sil';sure=setTimeout(calm,4000);return}
+  if(save([])){calm();show();count()}});
+addEventListener('storage',()=>{votes=read();show();count()});
+show();count();
 }
 </script></body></html>
