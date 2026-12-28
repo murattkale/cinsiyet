@@ -1,6 +1,4 @@
-// Supabase > Project Settings > API bölümündeki iki değer.
-// Buraya yalnızca "publishable" (ya da "anon") anahtarı yaz. "secret" / "service_role" anahtarını ASLA yazma.
+// Google Apps Script'in verdiği web uygulaması adresi (/exec ile biter).
 window.OYLAMA = {
-  url: '',      // örnek: https://abcdefgh.supabase.co
-  anahtar: ''   // örnek: sb_publishable_...
+  adres: ''   // örnek: https://script.google.com/macros/s/.../exec
 };

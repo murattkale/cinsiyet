@@ -163,7 +163,7 @@ const vote=async k=>{
   if(!ready||busy)return;
   busy=true;round++;enable();say('Küre dinliyor…');
   try{
-    await call('oy_ver',{p_token:id,p_pick:k,p_name:$('ad').value.trim().slice(0,40)});
+    await call({pick:k,name:$('ad').value.trim().slice(0,40)});
     flash=1;hover=null;votes=votes.filter(v=>v.id!==id).concat({id,pick:k,name:$('ad').value.trim().slice(0,40)});show();
     if(!still)$('res').scrollIntoView({behavior:'smooth',block:'nearest'});
   }catch(e){console.error(e);say('Oyun kaydedilemedi. Bağlantını kontrol edip yeniden dene.')}
@@ -177,21 +177,23 @@ for(const k in B){
 try{id=localStorage.getItem('oy-anahtari')}catch{}
 if(!id){id=crypto.randomUUID();try{localStorage.setItem('oy-anahtari',id)}catch{}}
 const cfg=window.OYLAMA||{};
-const call=async(fn,body)=>{
-  const r=await fetch(cfg.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:cfg.anahtar,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});
-  if(!r.ok)throw Error(fn+' '+r.status+' '+await r.text());
-  return fn==='sonuclar'?r.json():null};
+// text/plain: Apps Script tarayıcının ön kontrol isteğini yanıtlamıyor
+const call=async body=>{
+  const r=await fetch(cfg.adres,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:id,...body}),signal:AbortSignal.timeout(20000)});
+  if(!r.ok)throw Error('sunucu '+r.status);
+  const j=await r.json();if(!Array.isArray(j.oylar))throw Error('sunucu: '+j.hata);
+  return j.oylar};
 let round=0;
 const load=async()=>{
   if(busy)return;
   const my=++round;
   try{
-    const rows=await call('sonuclar',{p_token:id});
+    const rows=await call({});
     if(busy||my!==round)return;
     votes=rows.filter(v=>v.pick in B).map(v=>({id:v.benim?id:null,pick:v.pick,name:String(v.name||'').slice(0,40)}));
     ready=true;enable();show();
   }catch(e){console.error(e);if(!ready)say('Oylar yüklenemedi. Yeniden deneniyor…')}};
-if(cfg.url&&cfg.anahtar){load();setInterval(()=>{if(!document.hidden)load()},10000)}
+if(cfg.adres){load();setInterval(()=>{if(!document.hidden)load()},15000)}
 else say('Oylama henüz açılmadı. Çok yakında burada.');
 }
 </script></body></html>

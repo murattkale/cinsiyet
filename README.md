@@ -7,13 +7,11 @@ Settings > Pages > "Deploy from a branch" > `main` ve `/ (root)` > Save.
 Adres: https://murattkale.github.io/cinsiyet/
 
 ## Oylamayı açma
-1. [supabase.com](https://supabase.com) üzerinde ücretsiz bir proje oluştur.
-2. SQL Editor'da `supabase.sql` dosyasının içeriğini çalıştır.
-3. Proje adresini ve publishable (anon) anahtarı `config.js` dosyasına yaz.
-
-`secret` ya da `service_role` anahtarını bu depoya koyma: depo herkese açık.
+1. [script.google.com](https://script.google.com) adresinde yeni proje aç, `kod.gs` içeriğini yapıştır ve kaydet.
+2. Dağıt > Yeni dağıtım > Web uygulaması. "Şu kullanıcı olarak yürüt: Ben", "Erişimi olanlar: Herkes".
+3. Verilen `/exec` adresini `config.js` dosyasına yaz.
 
 ## Bilmen gerekenler
 - Her tarayıcının bir oyu var. Başka bir cihazdan ya da gizli sekmeden yeniden oy verilebilir.
 - Yazılan adları siteyi açan herkes görebilir.
-- Oyları silmek için Supabase'de Table Editor > `oylar` tablosunu kullan.
+- Bütün oyları silmek için Apps Script'te `oylariSil` işlevini çalıştır.
